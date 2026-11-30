@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://buroby1fapt0q"
+path="res://.godot/imported/Ambient.wav-feda58d2711356bbe9ddad5f1b460b15.sample"
+
+[deps]
+
+source_file="res://assets/packages/main/chaper 1/Ambient.wav"
+dest_files=["res://.godot/imported/Ambient.wav-feda58d2711356bbe9ddad5f1b460b15.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=2
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
