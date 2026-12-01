@@ -4,3 +4,5 @@
 
 [node name="Game" type="Node2D" unique_id=2027445265]
 script = ExtResource("1_gac35")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=775897330]
