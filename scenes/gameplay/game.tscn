@@ -2,7 +2,21 @@
 
 [ext_resource type="Script" uid="uid://glmqywhtjcf6" path="res://scenes/gameplay/game.gd" id="1_gac35"]
 
-[node name="Game" type="Node2D" unique_id=2027445265]
+[node name="Game" type="Control" unique_id=2025076474]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_gac35")
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=775897330]
+[node name="Background" type="ColorRect" parent="." unique_id=1618577221]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[connection signal="resized" from="." to="." method="_on_resized"]
