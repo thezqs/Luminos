@@ -1,0 +1,176 @@
+[gd_scene format=3 uid="uid://bullux3jw3f5i"]
+
+[ext_resource type="Script" uid="uid://canxnu37oyvke" path="res://addons/chart_editor/panels/time_line/time_line.gd" id="1_644m8"]
+[ext_resource type="Texture2D" uid="uid://lp1rcjqyff04" path="res://assets/ui/icons/play.png" id="2_ttjhs"]
+[ext_resource type="AudioStream" uid="uid://bmbyg86ehw31j" path="res://assets/packages/Pack 1/Ignite/ignite.wav" id="3_wdube"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ttjhs"]
+
+[sub_resource type="InputEventKey" id="InputEventKey_wdube"]
+ctrl_pressed = true
+keycode = 83
+
+[sub_resource type="Shortcut" id="Shortcut_bh02l"]
+events = [SubResource("InputEventKey_wdube")]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_644m8"]
+content_margin_left = 0.0
+content_margin_top = 4.0
+content_margin_right = 0.0
+content_margin_bottom = 4.0
+color = Color(1, 1, 1, 1)
+grow_begin = 0.0
+grow_end = 0.0
+thickness = 3
+vertical = true
+
+[sub_resource type="Animation" id="Animation_wdube"]
+resource_name = "new_animation"
+length = 3.5666666
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimationPlayer:current_animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 1,
+"values": []
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bh02l"]
+_data = {
+&"new_animation": SubResource("Animation_wdube")
+}
+
+[node name="EditorDock" type="EditorDock" unique_id=1479033577]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+title = "TimeLine"
+title_color = Color(0, 1, 0.88333344, 0)
+default_slot = 8
+available_layouts = 2
+script = ExtResource("1_644m8")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=285886965]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer" unique_id=367367449]
+custom_minimum_size = Vector2(0, 31)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelContainer" unique_id=56814648]
+layout_mode = 2
+
+[node name="Play" type="Button" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=733036845]
+custom_minimum_size = Vector2(31, 0)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ttjhs")
+toggle_mode = true
+icon = ExtResource("2_ttjhs")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Time" type="SpinBox" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=1649596968]
+layout_mode = 2
+tooltip_text = "Posición de animación (En segundos)"
+max_value = 1984.0
+
+[node name="Velocity" type="SpinBox" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=777487338]
+custom_minimum_size = Vector2(125, 0)
+layout_mode = 2
+tooltip_text = "Posición de animación (En segundos)"
+min_value = 0.1
+max_value = 2.0
+step = 0.1
+value = 1.0
+prefix = "Velocity"
+
+[node name="Control" type="Control" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=2024246247]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Save" type="Button" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=1303901126]
+layout_mode = 2
+shortcut = SubResource("Shortcut_bh02l")
+text = "Save"
+
+[node name="EditChartSetting" type="Button" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=428025961]
+layout_mode = 2
+text = "Edit Chart Settings"
+
+[node name="AddLayer" type="Button" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=1102848361]
+layout_mode = 2
+text = "Add Layer"
+
+[node name="Control" type="Control" parent="VBoxContainer" unique_id=1246224739]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/Control" unique_id=75005553]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.1764706)
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/Control" unique_id=1850039241]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 2
+vertical_scroll_mode = 2
+scroll_hint_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/Control/ScrollContainer" unique_id=1695822645]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 576
+theme_override_constants/margin_right = 576
+
+[node name="Layers" type="VBoxContainer" parent="VBoxContainer/Control/ScrollContainer/MarginContainer" unique_id=1802540556]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="VSeparator" type="VSeparator" parent="VBoxContainer/Control" unique_id=1043476877]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_right = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+mouse_behavior_recursive = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_644m8")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=774715077]
+libraries/ = SubResource("AnimationLibrary_bh02l")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1652058159]
+stream = ExtResource("3_wdube")
+
+[connection signal="resized" from="." to="." method="_on_resized"]
+[connection signal="toggled" from="VBoxContainer/PanelContainer/HBoxContainer/Play" to="." method="_on_play_toggled"]
+[connection signal="value_changed" from="VBoxContainer/PanelContainer/HBoxContainer/Velocity" to="." method="_on_velocity_value_changed"]
+[connection signal="pressed" from="VBoxContainer/PanelContainer/HBoxContainer/Save" to="." method="_on_save_pressed"]
+[connection signal="pressed" from="VBoxContainer/PanelContainer/HBoxContainer/EditChartSetting" to="." method="_on_edit_chart_setting_pressed"]
+[connection signal="pressed" from="VBoxContainer/PanelContainer/HBoxContainer/AddLayer" to="." method="_on_add_layer_pressed"]
+[connection signal="gui_input" from="VBoxContainer/Control/ScrollContainer" to="." method="_on_scroll_container_gui_input"]

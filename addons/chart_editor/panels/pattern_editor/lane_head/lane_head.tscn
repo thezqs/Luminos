@@ -1,0 +1,161 @@
+[gd_scene format=3 uid="uid://dlsn24yijj6j4"]
+
+[ext_resource type="Script" uid="uid://4vq667vh3tod" path="res://addons/chart_editor/panels/pattern_editor/lane_head/lane_head.gd" id="1_dyors"]
+[ext_resource type="Texture2D" uid="uid://bp88ovds7k2g3" path="res://assets/ui/icons/more_vert.png" id="2_r7d4l"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wl327"]
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wq63v"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_piylb"]
+bg_color = Color(0, 0, 0, 0.44705883)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c7rsk"]
+bg_color = Color(0, 0, 0, 0.44705883)
+
+[node name="PanelContainer" type="PanelContainer" unique_id=968918731]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 148.0
+grow_horizontal = 2
+script = ExtResource("1_dyors")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=340822814]
+layout_mode = 2
+
+[node name="FoldableContainer" type="FoldableContainer" parent="HBoxContainer" unique_id=386164903]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_wl327")
+title = "Lane 1"
+
+[node name="TabContainer" type="TabContainer" parent="HBoxContainer/FoldableContainer" unique_id=227054723]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_wq63v")
+theme_override_styles/tabbar_background = SubResource("StyleBoxEmpty_wq63v")
+theme_override_styles/tab_unselected = SubResource("StyleBoxEmpty_wq63v")
+theme_override_styles/tab_hovered = SubResource("StyleBoxEmpty_wq63v")
+theme_override_styles/tab_selected = SubResource("StyleBoxEmpty_wq63v")
+theme_override_styles/tab_disabled = SubResource("StyleBoxEmpty_wq63v")
+theme_override_styles/tab_focus = SubResource("StyleBoxEmpty_wq63v")
+current_tab = 0
+tabs_visible = false
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/FoldableContainer/TabContainer" unique_id=1898484208]
+layout_mode = 2
+theme_override_constants/separation = 8
+metadata/_tab_index = 0
+
+[node name="Transform" type="FoldableContainer" parent="HBoxContainer/FoldableContainer/TabContainer/VBoxContainer" unique_id=251879860]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wl327")
+folded = true
+title = "Transform"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/FoldableContainer/TabContainer/VBoxContainer/Transform" unique_id=72424415]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="HBoxContainer/FoldableContainer/TabContainer/VBoxContainer/Transform/VBoxContainer" unique_id=1592237388]
+visible = false
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_piylb")
+theme_override_styles/focus = SubResource("StyleBoxFlat_c7rsk")
+text = "Position"
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="HBoxContainer/FoldableContainer/TabContainer/VBoxContainer/Transform/VBoxContainer" unique_id=1009943752]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_piylb")
+theme_override_styles/focus = SubResource("StyleBoxFlat_c7rsk")
+text = "Rotation"
+vertical_alignment = 1
+
+[node name="Path" type="FoldableContainer" parent="HBoxContainer/FoldableContainer/TabContainer/VBoxContainer" unique_id=1522896455]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wl327")
+folded = true
+title = "Path"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/FoldableContainer/TabContainer/VBoxContainer/Path" unique_id=2093620227]
+visible = false
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/FoldableContainer/TabContainer/VBoxContainer/Path/VBoxContainer" unique_id=1570237335]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_piylb")
+theme_override_styles/focus = SubResource("StyleBoxFlat_c7rsk")
+text = "Path Color"
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="HBoxContainer/FoldableContainer/TabContainer/VBoxContainer/Path/VBoxContainer" unique_id=941116413]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_piylb")
+theme_override_styles/focus = SubResource("StyleBoxFlat_c7rsk")
+text = "PathWidth"
+vertical_alignment = 1
+
+[node name="Target" type="FoldableContainer" parent="HBoxContainer/FoldableContainer/TabContainer/VBoxContainer" unique_id=1187305279]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wl327")
+folded = true
+title = "Target"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/FoldableContainer/TabContainer/VBoxContainer/Target" unique_id=750985197]
+visible = false
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/FoldableContainer/TabContainer/VBoxContainer/Target/VBoxContainer" unique_id=772027713]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_piylb")
+theme_override_styles/focus = SubResource("StyleBoxFlat_c7rsk")
+text = "Target Color"
+vertical_alignment = 1
+
+[node name="Note" type="FoldableContainer" parent="HBoxContainer/FoldableContainer/TabContainer/VBoxContainer" unique_id=1425729533]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wl327")
+folded = true
+title = "Note"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/FoldableContainer/TabContainer/VBoxContainer/Note" unique_id=529079304]
+visible = false
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/FoldableContainer/TabContainer/VBoxContainer/Note/VBoxContainer" unique_id=2133940889]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_piylb")
+theme_override_styles/focus = SubResource("StyleBoxFlat_c7rsk")
+text = "Velocity"
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="HBoxContainer/FoldableContainer/TabContainer/VBoxContainer/Note/VBoxContainer" unique_id=329243299]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_piylb")
+theme_override_styles/focus = SubResource("StyleBoxFlat_c7rsk")
+text = "Color"
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=837362634]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=666370879]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+icon = ExtResource("2_r7d4l")
+expand_icon = true

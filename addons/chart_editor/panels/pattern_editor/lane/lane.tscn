@@ -1,0 +1,164 @@
+[gd_scene format=3 uid="uid://d1vtc8wdg1t4x"]
+
+[ext_resource type="Script" uid="uid://dmqbj1jdqufdg" path="res://addons/chart_editor/panels/pattern_editor/lane/lane.gd" id="1_xk3ck"]
+[ext_resource type="Script" uid="uid://bdtgtw7iult6b" path="res://addons/chart_editor/keyframe_track.gd" id="2_lc6q2"]
+[ext_resource type="Script" uid="uid://bqodydqt0w8dl" path="res://addons/chart_editor/panels/pattern_editor/lane/NotePanel.gd" id="3_p8um1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wl327"]
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wq63v"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6gaoo"]
+bg_color = Color(0, 0, 0, 0.44705883)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xk3ck"]
+bg_color = Color(0, 0, 0, 1)
+
+[node name="FoldableContainer" type="FoldableContainer" unique_id=386164903 node_paths=PackedStringArray("tracks")]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 152.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_wl327")
+title = " "
+script = ExtResource("1_xk3ck")
+tracks = {
+&"notes_color": NodePath("TabContainer/VBoxContainer/Note/VBoxContainer/NoteColorTrack"),
+&"path_color": NodePath("TabContainer/VBoxContainer/Track/VBoxContainer/PathColorTrack"),
+&"path_width": NodePath("TabContainer/VBoxContainer/Track/VBoxContainer/PathWidthPanel"),
+&"position": NodePath("TabContainer/VBoxContainer/Transform/VBoxContainer/PositionTrack"),
+&"rotation": NodePath("TabContainer/VBoxContainer/Transform/VBoxContainer/RotationTrack"),
+&"scroll_velocity": NodePath("TabContainer/VBoxContainer/Note/VBoxContainer/ScrollVelocityTrack"),
+&"target_color": NodePath("TabContainer/VBoxContainer/Target/VBoxContainer/TrackTargetColor")
+}
+
+[node name="TabContainer" type="TabContainer" parent="." unique_id=227054723]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_wq63v")
+theme_override_styles/tabbar_background = SubResource("StyleBoxEmpty_wq63v")
+theme_override_styles/tab_unselected = SubResource("StyleBoxEmpty_wq63v")
+theme_override_styles/tab_hovered = SubResource("StyleBoxEmpty_wq63v")
+theme_override_styles/tab_selected = SubResource("StyleBoxEmpty_wq63v")
+theme_override_styles/tab_disabled = SubResource("StyleBoxEmpty_wq63v")
+theme_override_styles/tab_focus = SubResource("StyleBoxEmpty_wq63v")
+current_tab = 0
+tabs_visible = false
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer" unique_id=1898484208]
+layout_mode = 2
+theme_override_constants/separation = 8
+metadata/_tab_index = 0
+
+[node name="Transform" type="FoldableContainer" parent="TabContainer/VBoxContainer" unique_id=251879860]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wl327")
+folded = true
+title = " "
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/VBoxContainer/Transform" unique_id=72424415]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PositionTrack" type="Panel" parent="TabContainer/VBoxContainer/Transform/VBoxContainer" unique_id=1125144574]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6gaoo")
+script = ExtResource("2_lc6q2")
+type = 5
+
+[node name="RotationTrack" type="Panel" parent="TabContainer/VBoxContainer/Transform/VBoxContainer" unique_id=756940503]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6gaoo")
+script = ExtResource("2_lc6q2")
+type = 3
+metadata/_custom_type_script = "uid://bdtgtw7iult6b"
+
+[node name="Track" type="FoldableContainer" parent="TabContainer/VBoxContainer" unique_id=1522896455]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wl327")
+folded = true
+title = " "
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/VBoxContainer/Track" unique_id=2093620227]
+visible = false
+layout_mode = 2
+
+[node name="PathColorTrack" type="Panel" parent="TabContainer/VBoxContainer/Track/VBoxContainer" unique_id=181694534]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6gaoo")
+script = ExtResource("2_lc6q2")
+type = 20
+metadata/_custom_type_script = "uid://bdtgtw7iult6b"
+
+[node name="PathWidthPanel" type="Panel" parent="TabContainer/VBoxContainer/Track/VBoxContainer" unique_id=561113848]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6gaoo")
+script = ExtResource("2_lc6q2")
+type = 3
+metadata/_custom_type_script = "uid://bdtgtw7iult6b"
+
+[node name="Target" type="FoldableContainer" parent="TabContainer/VBoxContainer" unique_id=1187305279]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wl327")
+folded = true
+title = " "
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/VBoxContainer/Target" unique_id=750985197]
+visible = false
+layout_mode = 2
+
+[node name="TrackTargetColor" type="Panel" parent="TabContainer/VBoxContainer/Target/VBoxContainer" unique_id=1103656743]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6gaoo")
+script = ExtResource("2_lc6q2")
+type = 20
+metadata/_custom_type_script = "uid://bdtgtw7iult6b"
+
+[node name="Note" type="FoldableContainer" parent="TabContainer/VBoxContainer" unique_id=1425729533]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wl327")
+folded = true
+title = " "
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/VBoxContainer/Note" unique_id=529079304]
+visible = false
+layout_mode = 2
+
+[node name="ScrollVelocityTrack" type="Panel" parent="TabContainer/VBoxContainer/Note/VBoxContainer" unique_id=2028723928]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6gaoo")
+script = ExtResource("2_lc6q2")
+type = 3
+metadata/_custom_type_script = "uid://bdtgtw7iult6b"
+
+[node name="NoteColorTrack" type="Panel" parent="TabContainer/VBoxContainer/Note/VBoxContainer" unique_id=1215205506]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6gaoo")
+script = ExtResource("2_lc6q2")
+type = 20
+metadata/_custom_type_script = "uid://bdtgtw7iult6b"
+
+[node name="Notes" type="Panel" parent="TabContainer" unique_id=1787198076]
+visible = false
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xk3ck")
+script = ExtResource("3_p8um1")
+metadata/_tab_index = 1
+
+[connection signal="mouse_entered" from="TabContainer/Notes" to="TabContainer/Notes" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="TabContainer/Notes" to="TabContainer/Notes" method="_on_mouse_exited"]

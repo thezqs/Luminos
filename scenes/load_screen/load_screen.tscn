@@ -1,0 +1,163 @@
+[gd_scene format=3 uid="uid://qpwbbn8gyelp"]
+
+[ext_resource type="Script" uid="uid://ck87p1grqcggg" path="res://scenes/load_screen/load_screen.gd" id="1_2mxpt"]
+[ext_resource type="Theme" uid="uid://mnkvorcr07ts" path="res://assets/ui/theme/Theme.tres" id="2_yno7j"]
+[ext_resource type="Script" uid="uid://b3rti6i7jefbk" path="res://utils/custom_nodes/color_panel.gd" id="3_ynlfi"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jwahi"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xkdxf"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0paf3"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 1, 1, 1)
+draw_center = false
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wq63v"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+
+[node name="LoadScreen" type="CanvasLayer" unique_id=139189378]
+script = ExtResource("1_2mxpt")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=2098353263]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+theme = ExtResource("2_yno7j")
+theme_override_styles/panel = SubResource("StyleBoxFlat_jwahi")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer" unique_id=1978363098]
+layout_mode = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="PanelContainer/HBoxContainer" unique_id=409080692]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/HBoxContainer/VBoxContainer2" unique_id=1458654173]
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer2/VBoxContainer" unique_id=846044553]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "Song"
+
+[node name="Song" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer2/VBoxContainer" unique_id=1924477592]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Artist"
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="PanelContainer/HBoxContainer/VBoxContainer2" unique_id=1238961131]
+layout_mode = 2
+
+[node name="Label5" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer2/VBoxContainer3" unique_id=2055242445]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "Illustration"
+
+[node name="Illustration" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer2/VBoxContainer3" unique_id=1868512300]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Artist"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="PanelContainer/HBoxContainer/VBoxContainer2" unique_id=416913335]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer2/VBoxContainer2" unique_id=149858736]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "Chart"
+
+[node name="Chart" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer2/VBoxContainer2" unique_id=231273668]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Charter"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/HBoxContainer" unique_id=619653920]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 16
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=1003931577]
+custom_minimum_size = Vector2(300, 400)
+layout_mode = 2
+size_flags_vertical = 4
+stretch_mode = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/HBoxContainer/VBoxContainer/AspectRatioContainer" unique_id=1359642378]
+clip_children = 2
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xkdxf")
+
+[node name="Cover" type="TextureRect" parent="PanelContainer/HBoxContainer/VBoxContainer/AspectRatioContainer/PanelContainer" unique_id=693248260]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ColorPanel" type="PanelContainer" parent="PanelContainer/HBoxContainer/VBoxContainer/AspectRatioContainer/PanelContainer" unique_id=1527661049]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0paf3")
+script = ExtResource("3_ynlfi")
+metadata/_custom_type_script = "uid://b3rti6i7jefbk"
+
+[node name="NameChart" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=2028638336]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "Song Name"
+horizontal_alignment = 1
+
+[node name="PanelContainer2" type="PanelContainer" parent="PanelContainer" unique_id=1089995828]
+layout_mode = 2
+size_flags_vertical = 8
+theme = ExtResource("2_yno7j")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_wq63v")
+
+[node name="Tip" type="Label" parent="PanelContainer/PanelContainer2" unique_id=1286117439]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "[Tip]"
+horizontal_alignment = 1

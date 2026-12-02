@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://bfvw02wee6oa5"]
+
+[ext_resource type="Script" uid="uid://c6d5rsq7ga0ip" path="res://scenes/main/package_selector/pakage_selector.gd" id="1_7hmgc"]
+[ext_resource type="Theme" uid="uid://mnkvorcr07ts" path="res://assets/ui/theme/Theme.tres" id="1_jv0ll"]
+[ext_resource type="Script" uid="uid://dumu7f6u6opfy" path="res://utils/custom_nodes/style_panel.gd" id="3_7d48u"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wuxd4"]
+content_margin_left = 25.0
+content_margin_top = 25.0
+content_margin_right = 25.0
+content_margin_bottom = 135.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rbenl"]
+content_margin_top = 10.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rvapi"]
+content_margin_left = 10.0
+content_margin_right = 10.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ubla0"]
+content_margin_left = 10.0
+content_margin_right = 10.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6ble7"]
+content_margin_left = 10.0
+content_margin_right = 10.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y066l"]
+content_margin_left = 10.0
+content_margin_right = 10.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tga77"]
+
+[node name="PakageSelector" type="PanelContainer" unique_id=1997714739]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+theme = ExtResource("1_jv0ll")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_wuxd4")
+script = ExtResource("1_7hmgc")
+
+[node name="StylePanel" type="PanelContainer" parent="." unique_id=209777356]
+layout_mode = 2
+script = ExtResource("3_7d48u")
+metadata/_custom_type_script = "uid://dumu7f6u6opfy"
+
+[node name="TabContainer" type="TabContainer" parent="StylePanel" unique_id=579616532]
+layout_mode = 2
+theme_override_colors/font_selected_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hovered_color = Color(0.08727365, 0.087273784, 0.08727405, 1)
+theme_override_colors/font_unselected_color = Color(0.56229013, 0.5622901, 0.56229, 1)
+theme_override_colors/font_disabled_color = Color(0.56108564, 0.56108564, 0.56108564, 0.5)
+theme_override_styles/panel = SubResource("StyleBoxEmpty_rbenl")
+theme_override_styles/tab_unselected = SubResource("StyleBoxEmpty_rvapi")
+theme_override_styles/tab_hovered = SubResource("StyleBoxEmpty_ubla0")
+theme_override_styles/tab_selected = SubResource("StyleBoxEmpty_6ble7")
+theme_override_styles/tab_disabled = SubResource("StyleBoxEmpty_y066l")
+theme_override_styles/tab_focus = SubResource("StyleBoxEmpty_tga77")
+current_tab = 0
+tab_2/disabled = true
+
+[node name="Main" type="Control" parent="StylePanel/TabContainer" unique_id=102621834]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="StylePanel/TabContainer/Main" unique_id=1608172817]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Main" type="HFlowContainer" parent="StylePanel/TabContainer/Main/ScrollContainer" unique_id=1174417420]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 12
+alignment = 1
+
+[node name="Extras" type="Control" parent="StylePanel/TabContainer" unique_id=1361685030]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="StylePanel/TabContainer/Extras" unique_id=154203252]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Extra" type="HFlowContainer" parent="StylePanel/TabContainer/Extras/ScrollContainer" unique_id=943098051]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 12
+alignment = 1
+
+[node name="Importados" type="Control" parent="StylePanel/TabContainer" unique_id=708503219]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2

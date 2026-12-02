@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://c628ctaktabcv"]
+
+[ext_resource type="Script" uid="uid://bg1jd322k778a" path="res://scenes/main/popup_url/popup_url.gd" id="1_ay0no"]
+[ext_resource type="Theme" uid="uid://mnkvorcr07ts" path="res://assets/ui/theme/Theme.tres" id="1_esg7u"]
+[ext_resource type="Script" uid="uid://dumu7f6u6opfy" path="res://utils/custom_nodes/style_panel.gd" id="2_2ept8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wca5l"]
+
+[node name="PopupURL" type="PanelContainer" unique_id=71030815]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+theme = ExtResource("1_esg7u")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_wca5l")
+script = ExtResource("1_ay0no")
+
+[node name="StylePanel" type="PanelContainer" parent="." unique_id=1125129009]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("2_2ept8")
+metadata/_custom_type_script = "uid://dumu7f6u6opfy"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="StylePanel" unique_id=736988307]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="StylePanel/VBoxContainer" unique_id=1084879372]
+layout_mode = 2
+text = "¿Seguro que quieres salir?"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="StylePanel/VBoxContainer" unique_id=292257690]
+layout_mode = 2
+size_flags_vertical = 3
+focus_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+bbcode_enabled = true
+text = "Seras redirigido a [b]ejemplo.com[/b]. Asegurate de que sea una web de confianza.
+"
+fit_content = true
+scroll_active = false
+selection_enabled = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="StylePanel/VBoxContainer" unique_id=1908958584]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Yes" type="Button" parent="StylePanel/VBoxContainer/HBoxContainer" unique_id=252147361]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Si, dirigeme al link"
+
+[node name="No" type="Button" parent="StylePanel/VBoxContainer/HBoxContainer" unique_id=1527372332]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "No, quiero quedarme"
+
+[connection signal="pressed" from="StylePanel/VBoxContainer/HBoxContainer/Yes" to="." method="_on_yes_pressed"]
+[connection signal="pressed" from="StylePanel/VBoxContainer/HBoxContainer/No" to="." method="_on_no_pressed"]

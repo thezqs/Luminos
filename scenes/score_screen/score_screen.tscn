@@ -1,0 +1,148 @@
+[gd_scene format=3 uid="uid://dwiq000liie7t"]
+
+[ext_resource type="Theme" uid="uid://mnkvorcr07ts" path="res://assets/ui/theme/Theme.tres" id="2_caaba"]
+[ext_resource type="Script" uid="uid://do4i653kj646e" path="res://scenes/score_screen/score_screen.gd" id="2_uw36x"]
+[ext_resource type="Script" uid="uid://b3rti6i7jefbk" path="res://utils/custom_nodes/color_panel.gd" id="2_y4w3k"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wq63v"]
+content_margin_left = 25.0
+content_margin_top = 25.0
+content_margin_right = 25.0
+content_margin_bottom = 25.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qn7ft"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wq63v"]
+content_margin_left = 25.0
+content_margin_top = 25.0
+content_margin_right = 25.0
+content_margin_bottom = 25.0
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qn7ft"]
+
+[node name="PanelContainer" type="PanelContainer" unique_id=1901065342]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+theme = ExtResource("2_caaba")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_wq63v")
+script = ExtResource("2_uw36x")
+
+[node name="PanelContainer2" type="PanelContainer" parent="." unique_id=1752161009]
+clip_children = 2
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_qn7ft")
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer2" unique_id=618697016]
+self_modulate = Color(0, 1, 1, 1)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wq63v")
+script = ExtResource("2_y4w3k")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer2/PanelContainer" unique_id=1459897277]
+layout_mode = 2
+
+[node name="AccuracyLabel" type="Label" parent="PanelContainer2/PanelContainer/VBoxContainer" unique_id=579501210]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "000%"
+horizontal_alignment = 1
+
+[node name="SongNameLabel" type="Label" parent="PanelContainer2/PanelContainer/VBoxContainer" unique_id=1150937353]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "SongName"
+horizontal_alignment = 1
+
+[node name="ArtistNameLabel" type="Label" parent="PanelContainer2/PanelContainer/VBoxContainer" unique_id=57877784]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3353648, 0.3353648, 0.3353648, 1)
+theme_override_font_sizes/font_size = 18
+text = "Artist"
+horizontal_alignment = 1
+
+[node name="LvlLabel" type="Label" parent="PanelContainer2/PanelContainer/VBoxContainer" unique_id=640207458]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.3353648, 0.3353648, 0.3353648, 1)
+theme_override_font_sizes/font_size = 16
+text = "Lvl. 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Control" type="Control" parent="PanelContainer2/PanelContainer/VBoxContainer" unique_id=576277967]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer2/PanelContainer/VBoxContainer" unique_id=286242297]
+layout_mode = 2
+
+[node name="MissLabel" type="Label" parent="PanelContainer2/PanelContainer/VBoxContainer/VBoxContainer" unique_id=662885535]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Miss: 0"
+
+[node name="BadLabel" type="Label" parent="PanelContainer2/PanelContainer/VBoxContainer/VBoxContainer" unique_id=1315152196]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Bad: 0"
+
+[node name="GoodLabel" type="Label" parent="PanelContainer2/PanelContainer/VBoxContainer/VBoxContainer" unique_id=1324957579]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Good: 0"
+
+[node name="PerfectLabel" type="Label" parent="PanelContainer2/PanelContainer/VBoxContainer/VBoxContainer" unique_id=762053592]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Perfect: 0"
+
+[node name="Control2" type="Control" parent="PanelContainer2/PanelContainer/VBoxContainer" unique_id=1149441844]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="Next" type="Button" parent="PanelContainer2/PanelContainer/VBoxContainer" unique_id=621056231]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0.08727365, 0.087273784, 0.08727405, 1)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_qn7ft")
+text = "Siguiente"
+
+[connection signal="pressed" from="PanelContainer2/PanelContainer/VBoxContainer/Next" to="." method="_on_next_pressed"]

@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dup3corgha55o"]
+
+[ext_resource type="Script" uid="uid://ycovrrq80gec" path="res://addons/chart_editor/panels/time_line/lanes/layer_segment.gd" id="1_vqpq0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vqpq0"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.1277197, 0.2901002, 0.3521591, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[node name="Panel" type="Panel" unique_id=336024962]
+custom_minimum_size = Vector2(0, 64)
+offset_right = 79.0
+offset_bottom = 64.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vqpq0")
+script = ExtResource("1_vqpq0")
+
+[node name="LabelName" type="Label" parent="." unique_id=1644834979]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "Name"
+text_overrun_behavior = 6
+
+[node name="PopupMenu" type="PopupMenu" parent="." unique_id=932903862]
+oversampling_override = 1.0
+size = Vector2i(91, 35)
+item_count = 1
+item_0/text = "Delete"
+item_0/id = 0
+
+[connection signal="index_pressed" from="PopupMenu" to="." method="_on_popup_menu_index_pressed"]

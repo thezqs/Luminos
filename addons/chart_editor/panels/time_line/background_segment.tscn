@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://b0tg3c6o2ua3d"]
+
+[ext_resource type="Script" uid="uid://cj5q2phaj3pit" path="res://addons/chart_editor/panels/time_line/background/background_segment.gd" id="1_el2hn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mc0t8"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.12941177, 0.15909928, 0.3529412, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[node name="PanelContainer" type="PanelContainer" unique_id=1989254612]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_mc0t8")
+script = ExtResource("1_el2hn")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=629416120]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="VBoxContainer" unique_id=2042439389]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+
+[node name="Uniforms" type="VBoxContainer" parent="VBoxContainer" unique_id=648933229]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Control2" type="Control" parent="VBoxContainer" unique_id=690384800]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+
+[node name="PopupMenu" type="PopupMenu" parent="." unique_id=932903862]
+oversampling_override = 1.0
+size = Vector2i(91, 35)
+item_count = 1
+item_0/text = "Delete"
+item_0/id = 0

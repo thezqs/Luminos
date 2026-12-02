@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://hvnkbnmncckw"]
+
+[ext_resource type="Script" uid="uid://cj5q2phaj3pit" path="res://addons/chart_editor/panels/time_line/background/background_segment.gd" id="1_y1610"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fuy66"]
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0.6)
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[node name="BackrgoundSegment" type="FoldableContainer" unique_id=1328567781]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 32.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_fuy66")
+script = ExtResource("1_y1610")
+
+[node name="PopupMenu" type="PopupMenu" parent="." unique_id=2035104865]
+oversampling_override = 1.0
+size = Vector2i(118, 62)
+item_count = 1
+item_0/text = "Delete"
+item_0/id = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1535603445]
+layout_mode = 2
+
+[connection signal="index_pressed" from="PopupMenu" to="." method="_on_popup_menu_index_pressed"]

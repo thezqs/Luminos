@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Pack" format=3 uid="uid://bhregpghlovcc"]
+
+[ext_resource type="AudioStream" uid="uid://buroby1fapt0q" path="res://assets/packages/main/chaper 1/Ambient.wav" id="1_77kq0"]
+[ext_resource type="Script" uid="uid://dun0mh88mdeep" path="res://resources/pack.gd" id="1_tri2y"]
+[ext_resource type="Script" uid="uid://c2xn0w7i0a0ep" path="res://resources/charts/chart_metadata.gd" id="3_tcrv6"]
+
+[resource]
+script = ExtResource("1_tri2y")
+name = "Pack 1"
+ambient_music = ExtResource("1_77kq0")
+metadata/_custom_type_script = "uid://dun0mh88mdeep"

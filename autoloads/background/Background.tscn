@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://ctangdbs0ffkj"]
+
+[ext_resource type="Script" uid="uid://bxlh6ls14i5fy" path="res://autoloads/background/Background.gd" id="1_j0f57"]
+[ext_resource type="Shader" uid="uid://blapsf4jaikur" path="res://assets/shaders/Background.gdshader" id="2_v4bo4"]
+[ext_resource type="Shader" uid="uid://u36yhlhv3525" path="res://assets/shaders/vignette.gdshader" id="3_5j2yb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6kexo"]
+shader = ExtResource("2_v4bo4")
+shader_parameter/bg_color = Color(0.13333334, 0.47058824, 0.5019608, 1)
+shader_parameter/primary_color = Color(0, 0, 0, 1)
+shader_parameter/highlight_color = Color(0.26999998, 0.93916655, 1, 1)
+shader_parameter/speed = 1.0130001431175
+shader_parameter/scale = 5.0
+shader_parameter/modulate = Color(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jwahi"]
+shader = ExtResource("3_5j2yb")
+shader_parameter/vignette_color = Color(0.27058825, 0.9372549, 1, 1)
+shader_parameter/intensity = 1.0
+shader_parameter/strength = 2.0
+shader_parameter/modulate = Color(1, 1, 1, 1)
+
+[node name="Background" type="CanvasLayer" unique_id=1764295726]
+layer = -100000000
+script = ExtResource("1_j0f57")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=467168868]
+material = SubResource("ShaderMaterial_6kexo")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=2114947428]
+material = SubResource("ShaderMaterial_jwahi")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect3" type="ColorRect" parent="." unique_id=413354431]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5)

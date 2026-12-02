@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://bogbhdr73k7in"]
+
+[ext_resource type="Script" uid="uid://pehqcmrp2241" path="res://scenes/main/song_node_scene/song_node.gd" id="1_x55q3"]
+[ext_resource type="Script" uid="uid://dharbi56o1txw" path="res://scenes/main/song_node_scene/draw_line.gd" id="2_4k2uu"]
+[ext_resource type="Texture2D" uid="uid://cvxks34xim7tr" path="res://assets/Icon.png" id="3_msky8"]
+[ext_resource type="Script" uid="uid://b3rti6i7jefbk" path="res://utils/custom_nodes/color_panel.gd" id="4_cf776"]
+[ext_resource type="Texture2D" uid="uid://c1mm4png1xsad" path="res://assets/ui/icons/lock.png" id="5_4k2uu"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wq63v"]
+radius = 100.17984
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wq63v"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+corner_detail = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jwahi"]
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+corner_detail = 16
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+
+[node name="Node2D" type="Node2D" unique_id=57324642]
+script = ExtResource("1_x55q3")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1801253523]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=283510919]
+shape = SubResource("CircleShape2D_wq63v")
+
+[node name="DrawLine" type="Node2D" parent="." unique_id=1589986132]
+z_index = -1
+script = ExtResource("2_4k2uu")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=857830492]
+clip_children = 2
+custom_minimum_size = Vector2(200, 200)
+offset_left = -100.0
+offset_top = -100.0
+offset_right = 100.0
+offset_bottom = 100.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_wq63v")
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer" unique_id=299003944]
+layout_mode = 2
+texture = ExtResource("3_msky8")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ColorPanel" type="PanelContainer" parent="PanelContainer" unique_id=2045419373]
+self_modulate = Color(0, 1, 1, 1)
+layout_mode = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_jwahi")
+script = ExtResource("4_cf776")
+metadata/_custom_type_script = "uid://b3rti6i7jefbk"
+
+[node name="LockPanel" type="PanelContainer" parent="PanelContainer" unique_id=2008470478]
+visible = false
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/LockPanel" unique_id=1041202576]
+layout_mode = 2
+texture = ExtResource("5_4k2uu")
+stretch_mode = 3
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]

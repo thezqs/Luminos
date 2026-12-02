@@ -1,0 +1,192 @@
+[gd_scene format=3 uid="uid://sryrvtglcdm"]
+
+[ext_resource type="Script" uid="uid://gxmgg5d83ras" path="res://scenes/main/main.gd" id="1_wti8v"]
+[ext_resource type="Script" uid="uid://dmlsm0nv0u1sg" path="res://utils/custom_nodes/camera_map.gd" id="2_fax5i"]
+[ext_resource type="Theme" uid="uid://mnkvorcr07ts" path="res://assets/ui/theme/Theme.tres" id="3_qup5d"]
+[ext_resource type="Texture2D" uid="uid://kwbk8i1pa4cp" path="res://assets/ui/icons/settings.png" id="4_63xy3"]
+[ext_resource type="Texture2D" uid="uid://cvxks34xim7tr" path="res://assets/Icon.png" id="4_fax5i"]
+[ext_resource type="PackedScene" uid="uid://bk5kn4tod1nae" path="res://scenes/main/song_selector/song_selector.tscn" id="4_raeie"]
+[ext_resource type="PackedScene" uid="uid://dhcu2r2xgjfui" path="res://scenes/main/settings/settings.tscn" id="4_th5th"]
+[ext_resource type="PackedScene" uid="uid://bfvw02wee6oa5" path="res://scenes/main/package_selector/package_selector.tscn" id="5_ouso4"]
+[ext_resource type="Texture2D" uid="uid://d35rftqps8tbd" path="res://assets/ui/icons/package.png" id="5_ykynh"]
+[ext_resource type="Script" uid="uid://dumu7f6u6opfy" path="res://utils/custom_nodes/style_panel.gd" id="6_blune"]
+[ext_resource type="Texture2D" uid="uid://ivr7lqur0ru0" path="res://assets/ui/icons/poweroff.png" id="6_gki14"]
+[ext_resource type="Texture2D" uid="uid://dc2rkfdc6ko3v" path="res://assets/ui/icons/singles.png" id="6_sxeqg"]
+[ext_resource type="Script" uid="uid://crsq46xl86mf3" path="res://scenes/main/profile_button.gd" id="8_raeie"]
+[ext_resource type="Script" uid="uid://dva1tefkk76cp" path="res://utils/custom_nodes/smooth_audio_stream_player.gd" id="14_7smn1"]
+[ext_resource type="Script" uid="uid://c2eo2uy5xdf47" path="res://utils/custom_nodes/preview_player.gd" id="15_raeie"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wq63v"]
+content_margin_bottom = 25.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p68py"]
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4dq6r"]
+bg_color = Color(1, 1, 1, 1)
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_f7d58"]
+allow_unpress = true
+
+[node name="WorldContainer" type="Node2D" unique_id=1154745338]
+script = ExtResource("1_wti8v")
+
+[node name="PackContainer" type="Node2D" parent="." unique_id=361597347]
+
+[node name="CameraMap" type="Camera2D" parent="." unique_id=805156443]
+unique_name_in_owner = true
+limit_enabled = false
+position_smoothing_enabled = true
+position_smoothing_speed = 10.0
+script = ExtResource("2_fax5i")
+metadata/_custom_type_script = "uid://dmlsm0nv0u1sg"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1375364184]
+
+[node name="UI" type="Control" parent="CanvasLayer" unique_id=2073891112]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme = ExtResource("3_qup5d")
+
+[node name="SongSelector" parent="CanvasLayer/UI" unique_id=1829930425 instance=ExtResource("4_raeie")]
+visible = false
+layout_mode = 1
+
+[node name="Settings" parent="CanvasLayer/UI" unique_id=1807720004 instance=ExtResource("4_th5th")]
+layout_mode = 1
+
+[node name="PakageSelector" parent="CanvasLayer/UI" unique_id=1997714739 instance=ExtResource("5_ouso4")]
+visible = false
+layout_mode = 1
+
+[node name="MainPanel" type="PanelContainer" parent="CanvasLayer/UI" unique_id=2078269145]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -118.0
+offset_top = -85.0
+offset_right = 118.0
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_enabled = true
+theme_override_styles/panel = SubResource("StyleBoxEmpty_wq63v")
+
+[node name="StylePanel2" type="PanelContainer" parent="CanvasLayer/UI/MainPanel" unique_id=1912637168]
+layout_mode = 2
+script = ExtResource("6_blune")
+metadata/_custom_type_script = "uid://dumu7f6u6opfy"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/UI/MainPanel/StylePanel2" unique_id=2126259703]
+layout_mode = 2
+alignment = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/UI/MainPanel/StylePanel2/HBoxContainer" unique_id=721460782]
+clip_children = 2
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_p68py")
+script = ExtResource("8_raeie")
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/UI/MainPanel/StylePanel2/HBoxContainer/PanelContainer" unique_id=99351856]
+layout_mode = 2
+texture = ExtResource("4_fax5i")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/UI/MainPanel/StylePanel2/HBoxContainer/PanelContainer" unique_id=1220687783]
+self_modulate = Color(0, 1, 1, 1)
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_4dq6r")
+
+[node name="Settings" type="Button" parent="CanvasLayer/UI/MainPanel/StylePanel2/HBoxContainer" unique_id=712046810]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_f7d58")
+icon = ExtResource("4_63xy3")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Packages" type="Button" parent="CanvasLayer/UI/MainPanel/StylePanel2/HBoxContainer" unique_id=1859100126]
+custom_minimum_size = Vector2(40, 30)
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_f7d58")
+icon = ExtResource("5_ykynh")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Singles" type="Button" parent="CanvasLayer/UI/MainPanel/StylePanel2/HBoxContainer" unique_id=1912919908]
+custom_minimum_size = Vector2(40, 30)
+layout_mode = 2
+disabled = true
+toggle_mode = true
+button_group = SubResource("ButtonGroup_f7d58")
+icon = ExtResource("6_sxeqg")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Poweroff" type="Button" parent="CanvasLayer/UI/MainPanel/StylePanel2/HBoxContainer" unique_id=950273582]
+custom_minimum_size = Vector2(40, 30)
+layout_mode = 2
+icon = ExtResource("6_gki14")
+icon_alignment = 1
+expand_icon = true
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1318585261]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="AudioStreamBackground" type="AudioStreamPlayer" parent="." unique_id=495970325]
+bus = &"Music"
+script = ExtResource("14_7smn1")
+metadata/_custom_type_script = "uid://dva1tefkk76cp"
+
+[node name="AudioStreamBackground2" type="AudioStreamPlayer" parent="." unique_id=1690281323]
+script = ExtResource("14_7smn1")
+metadata/_custom_type_script = "uid://dva1tefkk76cp"
+
+[node name="PreviewAudioPlayer" type="AudioStreamPlayer" parent="." unique_id=1433632616]
+bus = &"Music"
+script = ExtResource("15_raeie")
+
+[connection signal="exit" from="CanvasLayer/UI/SongSelector" to="." method="_on_song_selector_exit"]
+[connection signal="hidden" from="CanvasLayer/UI/PakageSelector" to="CanvasLayer/UI/MainPanel/StylePanel2/HBoxContainer/Packages" method="set_pressed_no_signal" binds= [false]]
+[connection signal="pack_selected" from="CanvasLayer/UI/PakageSelector" to="." method="change_package_to"]
+[connection signal="toggled" from="CanvasLayer/UI/MainPanel/StylePanel2/HBoxContainer/Settings" to="." method="_on_settings_toggled"]
+[connection signal="toggled" from="CanvasLayer/UI/MainPanel/StylePanel2/HBoxContainer/Settings" to="CanvasLayer/UI/Settings" method="toggle_visible"]
+[connection signal="toggled" from="CanvasLayer/UI/MainPanel/StylePanel2/HBoxContainer/Packages" to="CanvasLayer/UI/PakageSelector" method="toggle_visible"]
+[connection signal="pressed" from="CanvasLayer/UI/MainPanel/StylePanel2/HBoxContainer/Poweroff" to="." method="_on_poweroff_pressed"]

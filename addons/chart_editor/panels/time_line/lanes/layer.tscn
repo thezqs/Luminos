@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://b8aqh730wa8i4"]
+
+[ext_resource type="Script" uid="uid://dj4fl2qs5p0h1" path="res://addons/chart_editor/panels/time_line/lanes/layer.gd" id="1_fuy66"]
+[ext_resource type="Script" uid="uid://hht8w0gs55jh" path="res://utils/custom_nodes/container.gd" id="4_r2wsm"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fuy66"]
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0.6)
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[node name="Layer" type="FoldableContainer" unique_id=1328567781]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 101.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_fuy66")
+script = ExtResource("1_fuy66")
+
+[node name="PopupMenu" type="PopupMenu" parent="." unique_id=2035104865]
+oversampling_override = 1.0
+size = Vector2i(118, 62)
+item_count = 1
+item_0/text = "Delete"
+item_0/id = 0
+
+[node name="Container" type="Container" parent="." unique_id=236956758]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+script = ExtResource("4_r2wsm")
+
+[connection signal="index_pressed" from="PopupMenu" to="." method="_on_popup_menu_index_pressed"]

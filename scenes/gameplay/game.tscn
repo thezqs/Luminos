@@ -1,22 +1,146 @@
-[gd_scene format=3 uid="uid://muntbkxs0jgh"]
+[gd_scene format=3 uid="uid://by7d5fpx1c2m4"]
 
-[ext_resource type="Script" uid="uid://glmqywhtjcf6" path="res://scenes/gameplay/game.gd" id="1_gac35"]
+[ext_resource type="Script" uid="uid://dca67i5ndfx3s" path="res://scenes/gameplay/game.gd" id="1_r1cm7"]
+[ext_resource type="Script" uid="uid://mpdhlngh0853" path="res://scenes/gameplay/song_player.gd" id="2_ywpko"]
+[ext_resource type="Shader" uid="uid://c3wh47fkmix42" path="res://assets/shaders/blur.gdshader" id="3_xgptt"]
+[ext_resource type="Texture2D" uid="uid://lp1rcjqyff04" path="res://assets/ui/icons/play.png" id="4_mwwos"]
+[ext_resource type="Theme" uid="uid://mnkvorcr07ts" path="res://assets/ui/theme/Theme.tres" id="4_tyg6h"]
+[ext_resource type="Texture2D" uid="uid://cp7ug44hlyn2d" path="res://assets/ui/icons/Refresh.png" id="5_vxo0c"]
+[ext_resource type="Texture2D" uid="uid://c43kwuh5ebrwo" path="res://assets/ui/icons/Exit.png" id="6_qlu2k"]
+[ext_resource type="Script" uid="uid://b3rti6i7jefbk" path="res://utils/custom_nodes/color_panel.gd" id="8_37ftn"]
+[ext_resource type="Script" uid="uid://dumu7f6u6opfy" path="res://utils/custom_nodes/style_panel.gd" id="9_14cf3"]
 
-[node name="Game" type="Control" unique_id=2025076474]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_60ql8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_14cf3"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qlu2k"]
+bg_color = Color(1, 1, 1, 1)
+border_color = Color(0, 1, 1, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wq63v"]
+shader = ExtResource("3_xgptt")
+shader_parameter/blur_amount = 2.000000095
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_caaba"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wq63v"]
+content_margin_left = 0.0
+content_margin_top = 25.0
+
+[node name="Game" type="Control" unique_id=104545862 node_paths=PackedStringArray("song_player")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_gac35")
+theme = ExtResource("4_tyg6h")
+script = ExtResource("1_r1cm7")
+song_player = NodePath("SongPlayer")
 
-[node name="Background" type="ColorRect" parent="." unique_id=1618577221]
+[node name="SongPlayer" type="AudioStreamPlayer" parent="." unique_id=1045766073]
+bus = &"Music"
+script = ExtResource("2_ywpko")
+metadata/_custom_type_script = "uid://mpdhlngh0853"
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=778050490]
+unique_name_in_owner = true
+self_modulate = Color(0, 1, 1, 1)
+custom_minimum_size = Vector2(0, 5)
+layout_mode = 0
+offset_top = 643.0
+offset_right = 1152.0
+offset_bottom = 648.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/background = SubResource("StyleBoxEmpty_60ql8")
+theme_override_styles/fill = SubResource("StyleBoxFlat_14cf3")
+show_percentage = false
+
+[node name="Indicator" type="PanelContainer" parent="ProgressBar" unique_id=952159503]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 8)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+size_flags_horizontal = 4
+offset_transform_enabled = true
+theme_override_styles/panel = SubResource("StyleBoxFlat_qlu2k")
+script = ExtResource("8_37ftn")
+
+[node name="Pause" type="PanelContainer" parent="." unique_id=535936833]
+visible = false
+material = SubResource("ShaderMaterial_wq63v")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_caaba")
 
-[connection signal="resized" from="." to="." method="_on_resized"]
+[node name="ColorRect" type="ColorRect" parent="Pause" unique_id=1495126690]
+layout_mode = 2
+color = Color(0, 0, 0, 0.4)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Pause" unique_id=611085417]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("4_tyg6h")
+
+[node name="Resume" type="Button" parent="Pause/HBoxContainer" unique_id=760448115]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+icon = ExtResource("4_mwwos")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Replay" type="Button" parent="Pause/HBoxContainer" unique_id=1931862811]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+icon = ExtResource("5_vxo0c")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Exit" type="Button" parent="Pause/HBoxContainer" unique_id=1171191782]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+icon = ExtResource("6_qlu2k")
+icon_alignment = 1
+expand_icon = true
+
+[node name="PanelContainer" type="PanelContainer" parent="Pause" unique_id=1289933160]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme = ExtResource("4_tyg6h")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_wq63v")
+
+[node name="StylePanel" type="PanelContainer" parent="Pause/PanelContainer" unique_id=1139212035]
+layout_mode = 2
+script = ExtResource("9_14cf3")
+metadata/_custom_type_script = "uid://dumu7f6u6opfy"
+
+[node name="Metadata" type="Label" parent="Pause/PanelContainer/StylePanel" unique_id=1318779778]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+
+[connection signal="finished" from="SongPlayer" to="." method="_on_song_player_finished"]
+[connection signal="pressed" from="Pause/HBoxContainer/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="Pause/HBoxContainer/Replay" to="." method="_on_replay_pressed"]
+[connection signal="pressed" from="Pause/HBoxContainer/Exit" to="." method="_on_exit_pressed"]

@@ -1,0 +1,170 @@
+[gd_scene format=3 uid="uid://7ux05idv0tfy"]
+
+[ext_resource type="Script" uid="uid://clxrfd3j0wsfl" path="res://addons/chart_editor/panels/pattern_editor/pattern_editor.gd" id="1_h35qm"]
+[ext_resource type="Texture2D" uid="uid://lp1rcjqyff04" path="res://assets/ui/icons/play.png" id="2_70bm3"]
+[ext_resource type="Script" uid="uid://b32wf6a5u5r2w" path="res://addons/chart_editor/panels/pattern_editor/header.gd" id="2_dixga"]
+[ext_resource type="AudioStream" uid="uid://bp54hmodxvy1w" path="res://assets/packages/main/chaper 1/Hi-Tech/Hi-Tech.wav" id="5_a5k77"]
+[ext_resource type="Script" uid="uid://b2wgxmk18im6q" path="res://addons/chart_editor/panels/pattern_editor/pattern_time_line.gd" id="5_iig2q"]
+[ext_resource type="Script" uid="uid://brob62vl6683r" path="res://addons/chart_editor/panels/pattern_editor/lanes.gd" id="5_vh16x"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_h35qm"]
+content_margin_left = 0.0
+content_margin_top = 4.0
+content_margin_right = 0.0
+content_margin_bottom = 4.0
+color = Color(1, 1, 1, 1)
+grow_begin = 0.0
+grow_end = 0.0
+thickness = 3
+vertical = true
+
+[node name="PatternEditor" type="EditorDock" unique_id=773854180]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+title = "Pattern Editor"
+default_slot = 8
+available_layouts = 6
+script = ExtResource("1_h35qm")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1304161898]
+layout_mode = 2
+
+[node name="Header" type="HBoxContainer" parent="VBoxContainer" unique_id=731312383]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("2_dixga")
+
+[node name="PlayButton" type="Button" parent="VBoxContainer/Header" unique_id=1361877752]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 25)
+layout_mode = 2
+toggle_mode = true
+icon = ExtResource("2_70bm3")
+expand_icon = true
+
+[node name="Time" type="SpinBox" parent="VBoxContainer/Header" unique_id=1232484271]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 64.0
+
+[node name="Velocity" type="SpinBox" parent="VBoxContainer/Header" unique_id=1625225082]
+custom_minimum_size = Vector2(125, 0)
+layout_mode = 2
+tooltip_text = "Posición de animación (En segundos)"
+min_value = 0.1
+max_value = 2.0
+step = 0.1
+value = 1.0
+prefix = "Velocity"
+
+[node name="AudioPartSpinBox" type="SpinBox" parent="VBoxContainer/Header" unique_id=1828325194]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+tooltip_text = "La sincronización de audio (en steps)"
+allow_greater = true
+prefix = "Audio Part"
+
+[node name="Control2" type="Control" parent="VBoxContainer/Header" unique_id=127259193]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LengthSpinBox" type="SpinBox" parent="VBoxContainer/Header" unique_id=2146976336]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+max_value = 1600.0
+value = 64.0
+suffix = "lenght"
+
+[node name="Control" type="Control" parent="VBoxContainer" unique_id=91051021]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/Control" unique_id=1768056655]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.1764706)
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/Control" unique_id=1978910409]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scroll_hint_mode = 1
+
+[node name="HSplitContainer" type="HSplitContainer" parent="VBoxContainer/Control/ScrollContainer" unique_id=1817119709]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+split_offsets = PackedInt32Array(100)
+split_offset = 100
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/Control/ScrollContainer/HSplitContainer" unique_id=1539122740]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Control/ScrollContainer/HSplitContainer/PanelContainer" unique_id=300490052]
+layout_mode = 2
+
+[node name="LaneTrackHeaderContainer" type="VBoxContainer" parent="VBoxContainer/Control/ScrollContainer/HSplitContainer/PanelContainer/VBoxContainer" unique_id=1695015061]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="AddLaneButton" type="Button" parent="VBoxContainer/Control/ScrollContainer/HSplitContainer/PanelContainer/VBoxContainer" unique_id=451912578]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Add Lane"
+
+[node name="PanelContainer2" type="PanelContainer" parent="VBoxContainer/Control/ScrollContainer/HSplitContainer" unique_id=56429025]
+layout_mode = 2
+mouse_filter = 1
+
+[node name="PatternTimeLine" type="ScrollContainer" parent="VBoxContainer/Control/ScrollContainer/HSplitContainer/PanelContainer2" unique_id=26262605]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+scroll_hint_mode = 1
+script = ExtResource("5_iig2q")
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/Control/ScrollContainer/HSplitContainer/PanelContainer2/PatternTimeLine" unique_id=2069260871]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 495
+theme_override_constants/margin_right = 495
+
+[node name="Lanes" type="VBoxContainer" parent="VBoxContainer/Control/ScrollContainer/HSplitContainer/PanelContainer2/PatternTimeLine/MarginContainer" unique_id=1449750864]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+script = ExtResource("5_vh16x")
+
+[node name="VSeparator" type="VSeparator" parent="VBoxContainer/Control/ScrollContainer/HSplitContainer/PanelContainer2" unique_id=49709812]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 1
+mouse_behavior_recursive = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_h35qm")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=137121264]
+stream = ExtResource("5_a5k77")
+
+[connection signal="toggled" from="VBoxContainer/Header/PlayButton" to="." method="_on_play_button_toggled"]
+[connection signal="value_changed" from="VBoxContainer/Header/Velocity" to="." method="_on_velocity_value_changed"]
+[connection signal="value_changed" from="VBoxContainer/Header/AudioPartSpinBox" to="." method="_on_audio_part_spin_box_value_changed"]
+[connection signal="value_changed" from="VBoxContainer/Header/LengthSpinBox" to="VBoxContainer/Header" method="_on_length_spin_box_value_changed"]
+[connection signal="pressed" from="VBoxContainer/Control/ScrollContainer/HSplitContainer/PanelContainer/VBoxContainer/AddLaneButton" to="VBoxContainer/Control/ScrollContainer/HSplitContainer/PanelContainer2/PatternTimeLine/MarginContainer/Lanes" method="add_lane"]
+[connection signal="resized" from="VBoxContainer/Control/ScrollContainer/HSplitContainer/PanelContainer2/PatternTimeLine" to="VBoxContainer/Control/ScrollContainer/HSplitContainer/PanelContainer2/PatternTimeLine" method="_on_resized"]

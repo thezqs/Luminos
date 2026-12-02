@@ -1,0 +1,218 @@
+[gd_scene format=3 uid="uid://d02h1snoef1cf"]
+
+[ext_resource type="Script" uid="uid://c205qyafx1jxx" path="res://addons/chart_editor/panels/pattern_library/pattern_library.gd" id="1_bhhfb"]
+[ext_resource type="Texture2D" uid="uid://dfoa8lhissf13" path="res://assets/ui/icons/add.png" id="1_mv0fb"]
+[ext_resource type="Texture2D" uid="uid://b40hb2hqa2vwa" path="res://assets/ui/icons/merge_white.png" id="2_hlsmr"]
+[ext_resource type="Script" uid="uid://bwur1kmfrpf3d" path="res://addons/chart_editor/panels/pattern_library/list.gd" id="3_f3mpw"]
+[ext_resource type="Script" uid="uid://redubb0ar3qw" path="res://addons/chart_editor/panels/pattern_library/merge_window.gd" id="5_xjvyu"]
+
+[node name="PatternLibrary" type="EditorDock" unique_id=1360369434]
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 192.0
+grow_vertical = 2
+title = "PatternLibrary"
+default_slot = 2
+available_layouts = 1
+script = ExtResource("1_bhhfb")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1439802266]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=481984649]
+layout_mode = 2
+
+[node name="Search" type="LineEdit" parent="VBoxContainer/HBoxContainer" unique_id=1547482691]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Merge" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1224785263]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(25, 0)
+layout_mode = 2
+icon = ExtResource("2_hlsmr")
+expand_icon = true
+
+[node name="Add" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1637400837]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(25, 0)
+layout_mode = 2
+icon = ExtResource("1_mv0fb")
+expand_icon = true
+
+[node name="List" type="ItemList" parent="VBoxContainer" unique_id=1411215876]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+auto_width = true
+text_overrun_behavior = 0
+scroll_hint_mode = 1
+item_count = 29
+item_0/text = "intro piano"
+item_1/text = "intro piano parte 2"
+item_2/text = "down sfx"
+item_3/text = "down sfx 2"
+item_4/text = "star"
+item_5/text = "inverse rain"
+item_6/text = "kick"
+item_7/text = "gameplay piano"
+item_8/text = "sobre"
+item_9/text = "build up"
+item_10/text = "pre build up"
+item_11/text = "build up 2"
+item_12/text = "build up 3"
+item_13/text = "build up 4"
+item_14/text = "fondo build up "
+item_15/text = "fondo 2 build up "
+item_16/text = "fondo build up 2"
+item_17/text = "fondo build 2 up 2"
+item_18/text = "target azul drop"
+item_19/text = "target azul 2 drop"
+item_20/text = "targets drop"
+item_21/text = "target azul 3 drop"
+item_22/text = "targets 2 drop"
+item_23/text = "puente fondo"
+item_24/text = "puente  fondo 2"
+item_25/text = "fondo oscuro intro"
+item_26/text = "fondo oscuro"
+item_27/text = "riser puente"
+item_28/text = "fondo puente 3"
+script = ExtResource("3_f3mpw")
+
+[node name="AddWindow" type="Window" parent="." unique_id=741667762]
+oversampling_override = 1.0
+title = "Crear nuevo patron"
+position = Vector2i(0, 36)
+size = Vector2i(300, 70)
+visible = false
+
+[node name="PanelContainer" type="PanelContainer" parent="AddWindow" unique_id=1846815054]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="AddWindow/PanelContainer" unique_id=1697897447]
+layout_mode = 2
+alignment = 1
+
+[node name="PatternNameLineEdit" type="LineEdit" parent="AddWindow/PanelContainer/VBoxContainer" unique_id=1950494456]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "Ingresa el nombre del patron"
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="AddWindow/PanelContainer/VBoxContainer" unique_id=656187871]
+layout_mode = 2
+
+[node name="CreatePattern" type="Button" parent="AddWindow/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1025057999]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Crear"
+
+[node name="Cancelar" type="Button" parent="AddWindow/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1630453980]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Cancelar"
+
+[node name="RenameWindow" type="Window" parent="." unique_id=104987841]
+oversampling_override = 1.0
+title = "Renombra el patron"
+position = Vector2i(0, 36)
+size = Vector2i(300, 70)
+visible = false
+
+[node name="PanelContainer" type="PanelContainer" parent="RenameWindow" unique_id=1029971687]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="RenameWindow/PanelContainer" unique_id=420637672]
+layout_mode = 2
+alignment = 1
+
+[node name="PatternRenameLineEdit" type="LineEdit" parent="RenameWindow/PanelContainer/VBoxContainer" unique_id=1421014951]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "Ingresa el nombre del patron"
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="RenameWindow/PanelContainer/VBoxContainer" unique_id=1063857610]
+layout_mode = 2
+
+[node name="CreatePattern" type="Button" parent="RenameWindow/PanelContainer/VBoxContainer/HBoxContainer" unique_id=226436995]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Renombrar"
+
+[node name="Cancelar" type="Button" parent="RenameWindow/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1856757985]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Cancelar"
+
+[node name="MergeWindow" type="Window" parent="." unique_id=1169704965]
+oversampling_override = 1.0
+title = "Selecciona los patrones a fusionar"
+initial_position = 1
+size = Vector2i(1000, 500)
+visible = false
+script = ExtResource("5_xjvyu")
+
+[node name="PanelContainer" type="PanelContainer" parent="MergeWindow" unique_id=1081545038]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MergeWindow/PanelContainer" unique_id=701426449]
+layout_mode = 2
+
+[node name="AddLayer" type="Button" parent="MergeWindow/PanelContainer/VBoxContainer" unique_id=484735026]
+layout_mode = 2
+text = "Add Layer"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MergeWindow/PanelContainer/VBoxContainer" unique_id=2083258373]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+scroll_hint_mode = 1
+
+[node name="Layers" type="VBoxContainer" parent="MergeWindow/PanelContainer/VBoxContainer/ScrollContainer" unique_id=544521388]
+layout_mode = 2
+
+[node name="Size" type="SpinBox" parent="MergeWindow/PanelContainer/VBoxContainer" unique_id=704653987]
+layout_mode = 2
+value = 16.0
+allow_greater = true
+prefix = "Size:"
+
+[node name="PopupMenu" type="PopupMenu" parent="." unique_id=1999756212]
+unique_name_in_owner = true
+item_count = 3
+item_0/text = "duplicar"
+item_0/id = 0
+item_1/text = "renombrar"
+item_1/id = 1
+item_2/text = "Delete"
+item_2/id = 2
+
+[connection signal="text_changed" from="VBoxContainer/HBoxContainer/Search" to="." method="_on_search_text_changed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Merge" to="MergeWindow" method="show_merge"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Add" to="AddWindow" method="popup_centered"]
+[connection signal="item_clicked" from="VBoxContainer/List" to="." method="_on_list_item_clicked"]
+[connection signal="close_requested" from="AddWindow" to="AddWindow" method="hide"]
+[connection signal="text_submitted" from="AddWindow/PanelContainer/VBoxContainer/PatternNameLineEdit" to="." method="crate_pattern"]
+[connection signal="pressed" from="AddWindow/PanelContainer/VBoxContainer/HBoxContainer/CreatePattern" to="." method="crate_pattern"]
+[connection signal="pressed" from="AddWindow/PanelContainer/VBoxContainer/HBoxContainer/Cancelar" to="AddWindow" method="hide"]
+[connection signal="close_requested" from="RenameWindow" to="RenameWindow" method="hide"]
+[connection signal="text_submitted" from="RenameWindow/PanelContainer/VBoxContainer/PatternRenameLineEdit" to="." method="rename_pattern"]
+[connection signal="pressed" from="RenameWindow/PanelContainer/VBoxContainer/HBoxContainer/CreatePattern" to="." method="rename_pattern"]
+[connection signal="pressed" from="RenameWindow/PanelContainer/VBoxContainer/HBoxContainer/Cancelar" to="RenameWindow" method="hide"]
+[connection signal="close_requested" from="MergeWindow" to="MergeWindow" method="hide"]
+[connection signal="visibility_changed" from="MergeWindow" to="MergeWindow" method="_on_visibility_changed"]
+[connection signal="pressed" from="MergeWindow/PanelContainer/VBoxContainer/AddLayer" to="MergeWindow" method="_on_add_layer_pressed"]
+[connection signal="id_pressed" from="PopupMenu" to="." method="_on_popup_menu_id_pressed"]

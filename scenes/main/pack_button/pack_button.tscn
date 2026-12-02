@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://bxem5uo3wcd42"]
+
+[ext_resource type="Script" uid="uid://6wtmtigt5507" path="res://scenes/main/pack_button/pack_button.gd" id="1_dygab"]
+[ext_resource type="Script" uid="uid://b3rti6i7jefbk" path="res://utils/custom_nodes/color_panel.gd" id="2_6f6co"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wq63v"]
+bg_color = Color(0.6160995, 0.6160995, 0.6160995, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jwahi"]
+bg_color = Color(1, 1, 1, 1)
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+
+[node name="pack_button" type="PanelContainer" unique_id=2129522508]
+clip_children = 2
+custom_minimum_size = Vector2(200, 200)
+offset_right = 200.0
+offset_bottom = 200.0
+size_flags_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_wq63v")
+script = ExtResource("1_dygab")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=395184671]
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=811568594]
+layout_mode = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_jwahi")
+script = ExtResource("2_6f6co")
