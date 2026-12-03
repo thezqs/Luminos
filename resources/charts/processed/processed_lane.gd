@@ -5,11 +5,7 @@ signal particles(to_position: Vector2, judgament: Game.Judgament)
 var start_step: float
 var end_step: float
 
-var position_array: Array[Keyframe] = []
-var rotation_array: Array[Keyframe] = []
-var target_alpha_array: Array[Keyframe] = []
-var track_color_array: Array[Keyframe] = []
-var scroll_velocity_array: Array[Keyframe] = []
+var animatable := AnimatableProperties.new()
 
 var notes: Array[ProcessedNote] = []
 var min_note_idx: int = 0
@@ -22,13 +18,14 @@ var scroll_velocity: float
 
 
 func update() -> void:
-	position = get_position()
-	rotation = deg_to_rad(get_rotation())
-	target_alpha = get_target_alpha()
-	track_color = get_track_color()
-	scroll_velocity = get_scroll_velocity()
+	position = animatable.get_property(&"position", Vector2.ZERO)
 
-	var action: StringName = Game.COLOR_TO_ACTION[color]
+	@warning_ignore("unsafe_call_argument")
+	rotation = deg_to_rad(animatable.get_property(&"rotation", 0.0))
+	track_color = animatable.get_property(&"track_color", Color.WHITE)
+	scroll_velocity = animatable.get_property(&"scroll_velocity", 1)
+
+	var action: StringName
 	var is_just_pressed: bool = Input.is_action_just_pressed(action)
 	var is_pressed: bool = Input.is_action_pressed(action)
 	var is_just_released: bool = Input.is_action_just_released(action)
@@ -87,30 +84,9 @@ func draw(canvas: CanvasItem, size: Vector2, only_notes: bool = false) -> void:
 		note.draw(canvas, (Game.diagonal * scroll_velocity) / 100)
 
 	if not only_notes:
-		var target_color: Color = Game.ENUM_COLOR_TO_COLOR[color]
-		target_color.a = target_alpha
-		GameplayDraw.draw_target(canvas, target_color)
+		var target_color: Color
+		# GameplayDraw.draw_target(canvas, target_color)
 
 
 func emit_particles(judgament: Game.Judgament) -> void:
 	particles.emit(position, judgament)
-
-
-func get_position() -> Vector2:
-	return AnimTools.get_value(position_array, Game.current_step, Vector2.ZERO) * 0.01
-
-
-func get_rotation() -> float:
-	return AnimTools.get_value(rotation_array, Game.current_step, 0)
-
-
-func get_target_alpha() -> float:
-	return AnimTools.get_value(target_alpha_array, Game.current_step, 1)
-
-
-func get_track_color() -> Color:
-	return AnimTools.get_value(track_color_array, Game.current_step, Color.WHITE)
-
-
-func get_scroll_velocity() -> float:
-	return AnimTools.get_value(scroll_velocity_array, Game.current_step, GameplayDraw.SCROLL_VELOCITY)

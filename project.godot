@@ -32,16 +32,13 @@ buses/default_bus_layout="uid://ccv0anmp3mbqr"
 
 [autoload]
 
-ThemeManager="*uid://b3aj1v6emxlmj"
 ThreadTools="*uid://dbrulfm7mibwi"
 SaveManager="*uid://bru2o0wl32om3"
 SettingsManager="*uid://dtimf6ekdbhgy"
 TipManager="*uid://cbtirbacm8fs0"
 Background="*uid://ctangdbs0ffkj"
-Effects="*uid://bq4uq24naqka4"
 LuminosCore="*uid://dxtca87q31cno"
 SfxManager="*uid://bf0fjw77owotr"
-ChartEditor="*uid://cmpi1cqedykka"
 
 [compression]
 
@@ -83,7 +80,7 @@ naming/script_name_casing=2
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/audio_converter/plugin.cfg", "res://addons/chart_editor/plugin.cfg")
+enabled=PackedStringArray("res://addons/audio_converter/plugin.cfg")
 
 [input]
 

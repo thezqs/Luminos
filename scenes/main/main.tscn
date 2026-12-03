@@ -9,7 +9,6 @@
 [ext_resource type="PackedScene" uid="uid://dhcu2r2xgjfui" path="res://scenes/main/settings/settings.tscn" id="4_th5th"]
 [ext_resource type="PackedScene" uid="uid://bfvw02wee6oa5" path="res://scenes/main/package_selector/package_selector.tscn" id="5_ouso4"]
 [ext_resource type="Texture2D" uid="uid://d35rftqps8tbd" path="res://assets/ui/icons/package.png" id="5_ykynh"]
-[ext_resource type="Script" uid="uid://dumu7f6u6opfy" path="res://utils/custom_nodes/style_panel.gd" id="6_blune"]
 [ext_resource type="Texture2D" uid="uid://ivr7lqur0ru0" path="res://assets/ui/icons/poweroff.png" id="6_gki14"]
 [ext_resource type="Texture2D" uid="uid://dc2rkfdc6ko3v" path="res://assets/ui/icons/singles.png" id="6_sxeqg"]
 [ext_resource type="Script" uid="uid://crsq46xl86mf3" path="res://scenes/main/profile_button.gd" id="8_raeie"]
@@ -19,29 +18,14 @@
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wq63v"]
 content_margin_bottom = 25.0
 
+[sub_resource type="GDScript" id="GDScript_nk4sm"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p68py"]
 bg_color = Color(0, 0, 0, 1)
 corner_radius_top_left = 25
 corner_radius_top_right = 25
 corner_radius_bottom_right = 25
 corner_radius_bottom_left = 25
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4dq6r"]
-bg_color = Color(1, 1, 1, 1)
-draw_center = false
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 25
-corner_radius_top_right = 25
-corner_radius_bottom_right = 25
-corner_radius_bottom_left = 25
-expand_margin_left = 1.0
-expand_margin_top = 1.0
-expand_margin_right = 1.0
-expand_margin_bottom = 1.0
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_f7d58"]
 allow_unpress = true
@@ -76,6 +60,7 @@ visible = false
 layout_mode = 1
 
 [node name="Settings" parent="CanvasLayer/UI" unique_id=1807720004 instance=ExtResource("4_th5th")]
+visible = false
 layout_mode = 1
 
 [node name="PakageSelector" parent="CanvasLayer/UI" unique_id=1997714739 instance=ExtResource("5_ouso4")]
@@ -99,8 +84,7 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_wq63v")
 
 [node name="StylePanel2" type="PanelContainer" parent="CanvasLayer/UI/MainPanel" unique_id=1912637168]
 layout_mode = 2
-script = ExtResource("6_blune")
-metadata/_custom_type_script = "uid://dumu7f6u6opfy"
+script = SubResource("GDScript_nk4sm")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/UI/MainPanel/StylePanel2" unique_id=2126259703]
 layout_mode = 2
@@ -118,13 +102,6 @@ layout_mode = 2
 texture = ExtResource("4_fax5i")
 expand_mode = 1
 stretch_mode = 6
-
-[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/UI/MainPanel/StylePanel2/HBoxContainer/PanelContainer" unique_id=1220687783]
-self_modulate = Color(0, 1, 1, 1)
-custom_minimum_size = Vector2(40, 40)
-layout_mode = 2
-mouse_filter = 1
-theme_override_styles/panel = SubResource("StyleBoxFlat_4dq6r")
 
 [node name="Settings" type="Button" parent="CanvasLayer/UI/MainPanel/StylePanel2/HBoxContainer" unique_id=712046810]
 custom_minimum_size = Vector2(40, 0)
@@ -163,12 +140,13 @@ expand_icon = true
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1318585261]
 visible = false
+modulate = Color(1, 1, 1, 0)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(1, 1, 1, 0)
+color = Color(0.5847179, 1, 1, 1)
 
 [node name="AudioStreamBackground" type="AudioStreamPlayer" parent="." unique_id=495970325]
 bus = &"Music"
@@ -183,7 +161,6 @@ metadata/_custom_type_script = "uid://dva1tefkk76cp"
 bus = &"Music"
 script = ExtResource("15_raeie")
 
-[connection signal="exit" from="CanvasLayer/UI/SongSelector" to="." method="_on_song_selector_exit"]
 [connection signal="hidden" from="CanvasLayer/UI/PakageSelector" to="CanvasLayer/UI/MainPanel/StylePanel2/HBoxContainer/Packages" method="set_pressed_no_signal" binds= [false]]
 [connection signal="pack_selected" from="CanvasLayer/UI/PakageSelector" to="." method="change_package_to"]
 [connection signal="toggled" from="CanvasLayer/UI/MainPanel/StylePanel2/HBoxContainer/Settings" to="." method="_on_settings_toggled"]

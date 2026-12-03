@@ -8,20 +8,6 @@ const WINDOW: float = 0.2
 const GOOD_WINDOW: float = 0.1
 const PERFECT_WINDOW: float = 0.05
 
-const ENUM_COLOR_TO_COLOR: Dictionary[LaneData.LaneColor, Color] = {
-	LaneData.LaneColor.CYAN : Color.CYAN,
-	LaneData.LaneColor.GREEN : Color.GREEN,
-	LaneData.LaneColor.PURPLE : Color.PURPLE,
-	LaneData.LaneColor.YELLOW : Color.YELLOW
-}
-
-const COLOR_TO_ACTION: Dictionary[LaneData.LaneColor, StringName] = {
-	LaneData.LaneColor.CYAN : &"cyan",
-	LaneData.LaneColor.GREEN : &"green",
-	LaneData.LaneColor.PURPLE : &"purple",
-	LaneData.LaneColor.YELLOW : &"yellow"
-}
-
 static var current_step: float
 static var bpm: float
 static var steps_per_beat: int
@@ -57,8 +43,6 @@ var last_time: float = 0
 
 @onready var pause_panel: PanelContainer = $Pause
 @onready var metadata: Label = %Metadata
-@onready var progress_bar: ProgressBar = %ProgressBar
-@onready var indicator: PanelContainer = %Indicator
 
 
 static func to_seconds(steps: float) -> float:
@@ -74,8 +58,6 @@ func _ready() -> void:
 	if chart == null or chart_metadata == null:
 		return
 
-	progress_bar.self_modulate = ThemeManager.principal_color
-
 	await get_tree().create_timer(2).timeout
 
 	chart.particles.connect(emit_particles)
@@ -89,8 +71,6 @@ func _ready() -> void:
 	metadata.text = chart_metadata.song_credits + " - " + chart_metadata.name +\
 	" Lvl. " + lvl_str + " " +\
 	Difficulty.keys()[current_difficulty]
-
-	progress_bar.max_value = chart.audio.get_length()
 
 
 func _process(delta: float) -> void:
@@ -114,9 +94,6 @@ func _process(delta: float) -> void:
 
 	if ticks <= 0:
 		ticks = 0.15
-
-	progress_bar.value = current_seg
-	indicator.offset_transform_position.x = (current_seg / chart.audio.get_length()) * size.x
 
 	if Input.is_action_just_pressed(&"pause"):
 		pause()
@@ -187,9 +164,7 @@ func _on_resume_pressed() -> void:
 
 func _on_replay_pressed() -> void:
 	var change_scene := LuminosCore.change_scene.bind(LuminosCore.load_screen)
-	Effects.load_effect(true, change_scene)
 
 
 func _on_exit_pressed() -> void:
 	var change_scene := LuminosCore.change_scene.bind(LuminosCore.main)
-	await Effects.load_effect(true, change_scene)

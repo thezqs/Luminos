@@ -17,7 +17,7 @@ func draw(canvas: CanvasItem, scroll_velocity: float) -> void:
 	if judgment == Game.Judgament.BAD:
 		modulate = Color.DIM_GRAY
 
-	GameplayDraw.draw_hold_note(canvas, y, length, modulate)
+	# GameplayDraw.draw_hold_note(canvas, y, length, modulate)
 
 
 func handle_just_pressed() -> bool:

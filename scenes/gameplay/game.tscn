@@ -7,21 +7,6 @@
 [ext_resource type="Theme" uid="uid://mnkvorcr07ts" path="res://assets/ui/theme/Theme.tres" id="4_tyg6h"]
 [ext_resource type="Texture2D" uid="uid://cp7ug44hlyn2d" path="res://assets/ui/icons/Refresh.png" id="5_vxo0c"]
 [ext_resource type="Texture2D" uid="uid://c43kwuh5ebrwo" path="res://assets/ui/icons/Exit.png" id="6_qlu2k"]
-[ext_resource type="Script" uid="uid://b3rti6i7jefbk" path="res://utils/custom_nodes/color_panel.gd" id="8_37ftn"]
-[ext_resource type="Script" uid="uid://dumu7f6u6opfy" path="res://utils/custom_nodes/style_panel.gd" id="9_14cf3"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_60ql8"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_14cf3"]
-bg_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qlu2k"]
-bg_color = Color(1, 1, 1, 1)
-border_color = Color(0, 1, 1, 1)
-corner_radius_top_left = 25
-corner_radius_top_right = 25
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_wq63v"]
 shader = ExtResource("3_xgptt")
@@ -32,6 +17,8 @@ shader_parameter/blur_amount = 2.000000095
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wq63v"]
 content_margin_left = 0.0
 content_margin_top = 25.0
+
+[sub_resource type="GDScript" id="GDScript_nk4sm"]
 
 [node name="Game" type="Control" unique_id=104545862 node_paths=PackedStringArray("song_player")]
 layout_mode = 3
@@ -48,37 +35,6 @@ song_player = NodePath("SongPlayer")
 bus = &"Music"
 script = ExtResource("2_ywpko")
 metadata/_custom_type_script = "uid://mpdhlngh0853"
-
-[node name="ProgressBar" type="ProgressBar" parent="." unique_id=778050490]
-unique_name_in_owner = true
-self_modulate = Color(0, 1, 1, 1)
-custom_minimum_size = Vector2(0, 5)
-layout_mode = 0
-offset_top = 643.0
-offset_right = 1152.0
-offset_bottom = 648.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_styles/background = SubResource("StyleBoxEmpty_60ql8")
-theme_override_styles/fill = SubResource("StyleBoxFlat_14cf3")
-show_percentage = false
-
-[node name="Indicator" type="PanelContainer" parent="ProgressBar" unique_id=952159503]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(16, 8)
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = -8.0
-offset_top = -8.0
-offset_right = 8.0
-grow_vertical = 0
-pivot_offset_ratio = Vector2(0.5, 0.5)
-size_flags_horizontal = 4
-offset_transform_enabled = true
-theme_override_styles/panel = SubResource("StyleBoxFlat_qlu2k")
-script = ExtResource("8_37ftn")
 
 [node name="Pause" type="PanelContainer" parent="." unique_id=535936833]
 visible = false
@@ -131,8 +87,7 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_wq63v")
 
 [node name="StylePanel" type="PanelContainer" parent="Pause/PanelContainer" unique_id=1139212035]
 layout_mode = 2
-script = ExtResource("9_14cf3")
-metadata/_custom_type_script = "uid://dumu7f6u6opfy"
+script = SubResource("GDScript_nk4sm")
 
 [node name="Metadata" type="Label" parent="Pause/PanelContainer/StylePanel" unique_id=1318779778]
 unique_name_in_owner = true

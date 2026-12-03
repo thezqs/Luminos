@@ -23,7 +23,6 @@ var current_chart: ChartMetadata
 
 
 func select(chart: ChartMetadata) -> void:
-	panel.add_theme_stylebox_override(&"panel", ThemeManager.theme_stylebox)
 	smooth_show()
 
 	current_chart = chart
@@ -65,13 +64,10 @@ func select(chart: ChartMetadata) -> void:
 			selected_button = true
 
 	var stylebox_button: StyleBoxFlat = df_buttons[Game.Difficulty.SD].get_theme_stylebox(&"pressed")
-	stylebox_button.bg_color = ThemeManager.principal_color
 
 
 func _on_play_pressed() -> void:
 	LoadScreen.chart_metadata = current_chart
-
-	Effects.load_effect(true, LuminosCore.change_scene.bind(LuminosCore.load_screen))
 
 
 func _on_exit_pressed() -> void:

@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://cst3lu2myrpg2" path="res://scenes/main/settings/settings.gd" id="1_n6gr1"]
 [ext_resource type="Theme" uid="uid://mnkvorcr07ts" path="res://assets/ui/theme/Theme.tres" id="1_sctw7"]
-[ext_resource type="Script" uid="uid://dumu7f6u6opfy" path="res://utils/custom_nodes/style_panel.gd" id="2_sctw7"]
 [ext_resource type="Script" uid="uid://fj1yn5giejqu" path="res://scenes/main/settings/game_preview.gd" id="4_hyy5p"]
 [ext_resource type="Texture2D" uid="uid://xh2mio7eoya1" path="res://assets/ui/icons/refresh_black.png" id="4_lq7c5"]
 [ext_resource type="Script" uid="uid://rx0wcqymn6c0" path="res://scenes/main/settings/about.gd" id="5_3kt88"]
@@ -15,6 +14,8 @@ content_margin_left = 25.0
 content_margin_top = 25.0
 content_margin_right = 25.0
 content_margin_bottom = 135.0
+
+[sub_resource type="GDScript" id="GDScript_nk4sm"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_th5th"]
 content_margin_left = 5.0
@@ -31,7 +32,7 @@ content_margin_left = 12.0
 content_margin_top = 12.0
 content_margin_right = 12.0
 content_margin_bottom = 12.0
-bg_color = Color(1, 1, 0.69411767, 1)
+bg_color = Color(0.8602326, 1, 1, 1)
 corner_radius_top_left = 25
 corner_radius_top_right = 25
 corner_radius_bottom_right = 25
@@ -64,7 +65,7 @@ content_margin_left = 12.0
 content_margin_top = 12.0
 content_margin_right = 12.0
 content_margin_bottom = 12.0
-bg_color = Color(0, 0, 0, 0.3)
+bg_color = Color(0, 1, 1, 1)
 border_color = Color(0, 1, 1, 1)
 corner_radius_top_left = 25
 corner_radius_top_right = 25
@@ -78,7 +79,6 @@ expand_margin_bottom = 1.0
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u2c2c"]
 
 [node name="Settings" type="PanelContainer" unique_id=1807720004]
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -91,8 +91,7 @@ script = ExtResource("1_n6gr1")
 
 [node name="StylePanel2" type="PanelContainer" parent="." unique_id=786670257]
 layout_mode = 2
-script = ExtResource("2_sctw7")
-metadata/_custom_type_script = "uid://dumu7f6u6opfy"
+script = SubResource("GDScript_nk4sm")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="StylePanel2" unique_id=1155343751]
 layout_mode = 2
@@ -242,12 +241,6 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 0
 
-[node name="TipLabel" type="Label" parent="StylePanel2/HBoxContainer/PanelContainer/GamePreview" unique_id=327000458]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 8
-text = "Offset recomendado: 0.0"
-
 [node name="SmoothAudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=662613650]
 unique_name_in_owner = true
 stream = ExtResource("7_wca5l")
@@ -269,8 +262,7 @@ script = ExtResource("8_nk4sm")
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-script = ExtResource("2_sctw7")
-metadata/_custom_type_script = "uid://dumu7f6u6opfy"
+script = SubResource("GDScript_nk4sm")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="PopupURL/StylePanel" unique_id=497652530]
 layout_mode = 2

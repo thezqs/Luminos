@@ -11,7 +11,7 @@ func draw(canvas: CanvasItem, scroll_velocity: float) -> void:
 		var alpha: float = remap(diff, 0, Game.WINDOW, 1, 0)
 		modulate.a = alpha
 
-	GameplayDraw.draw_catch_note(canvas, y, modulate)
+	# GameplayDraw.draw_catch_note(canvas, y, modulate)
 
 func handle_pressed() -> bool:
 	return get_abs_diff() < Game.WINDOW and not is_cosmetic and step < Game.current_step

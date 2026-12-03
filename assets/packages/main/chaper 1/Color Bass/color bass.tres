@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="Chart" format=3 uid="uid://cvaasym8e5h7j"]
+
+[ext_resource type="Script" uid="uid://dn5duo50t2pj2" path="res://resources/charts/raw/keyframe.gd" id="1_8wdku"]
+[ext_resource type="AudioStream" uid="uid://ykig6ydahyhm" path="res://assets/packages/main/chaper 1/Color Bass/Color Bass.wav" id="1_m37n2"]
+[ext_resource type="Script" uid="uid://cj1x6imbr3xv1" path="res://resources/charts/raw/layer.gd" id="2_l7ron"]
+[ext_resource type="Script" uid="uid://yi86xban6p3h" path="res://resources/charts/raw/pattern.gd" id="3_n0ria"]
+[ext_resource type="Script" uid="uid://c4kfgeb8ymsmj" path="res://resources/charts/raw/segment.gd" id="4_51q1f"]
+[ext_resource type="Script" uid="uid://bnqax5ruofx78" path="res://resources/charts/raw/chart.gd" id="4_jimke"]
+[ext_resource type="Script" uid="uid://cminh1toso0ij" path="res://resources/charts/raw/lane_data.gd" id="5_jchb4"]
+[ext_resource type="Script" uid="uid://ckr06nxm76byd" path="res://resources/charts/raw/note_data.gd" id="6_7f0sh"]
+
+[sub_resource type="Resource" id="Resource_m37n2"]
+script = ExtResource("1_8wdku")
+value = Color(0, 0, 0, 1)
+metadata/_custom_type_script = "uid://dn5duo50t2pj2"
+
+[sub_resource type="Resource" id="Resource_u0kt3"]
+script = ExtResource("5_jchb4")
+
+[sub_resource type="Resource" id="Resource_d5i20"]
+script = ExtResource("3_n0ria")
+name = "inicio"
+lanes = Array[ExtResource("5_jchb4")]([SubResource("Resource_u0kt3")])
+length = 64.0
+
+[sub_resource type="Resource" id="Resource_1virs"]
+script = ExtResource("4_51q1f")
+pattern = SubResource("Resource_d5i20")
+start_step = 8.0
+
+[sub_resource type="Resource" id="Resource_e5pou"]
+script = ExtResource("2_l7ron")
+segments = Array[ExtResource("4_51q1f")]([SubResource("Resource_1virs")])
+
+[resource]
+script = ExtResource("4_jimke")
+bpm = 150.0
+patterns = Array[ExtResource("3_n0ria")]([SubResource("Resource_d5i20")])
+background_color = Array[ExtResource("1_8wdku")]([SubResource("Resource_m37n2")])
+layers = Array[ExtResource("2_l7ron")]([SubResource("Resource_e5pou")])
+audio = ExtResource("1_m37n2")
+metadata/_custom_type_script = "uid://bnqax5ruofx78"

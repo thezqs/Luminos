@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://ck87p1grqcggg" path="res://scenes/load_screen/load_screen.gd" id="1_2mxpt"]
 [ext_resource type="Theme" uid="uid://mnkvorcr07ts" path="res://assets/ui/theme/Theme.tres" id="2_yno7j"]
-[ext_resource type="Script" uid="uid://b3rti6i7jefbk" path="res://utils/custom_nodes/color_panel.gd" id="3_ynlfi"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jwahi"]
 content_margin_left = 16.0
@@ -17,23 +16,6 @@ content_margin_top = 0.0
 content_margin_right = 0.0
 content_margin_bottom = 0.0
 bg_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 25
-corner_radius_top_right = 25
-corner_radius_bottom_right = 25
-corner_radius_bottom_left = 25
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0paf3"]
-content_margin_left = 10.0
-content_margin_top = 10.0
-content_margin_right = 10.0
-content_margin_bottom = 10.0
-bg_color = Color(1, 1, 1, 1)
-draw_center = false
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(1, 1, 1, 1)
 corner_radius_top_left = 25
 corner_radius_top_right = 25
 corner_radius_bottom_right = 25
@@ -134,12 +116,6 @@ custom_minimum_size = Vector2(0, 300)
 layout_mode = 2
 expand_mode = 1
 stretch_mode = 6
-
-[node name="ColorPanel" type="PanelContainer" parent="PanelContainer/HBoxContainer/VBoxContainer/AspectRatioContainer/PanelContainer" unique_id=1527661049]
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_0paf3")
-script = ExtResource("3_ynlfi")
-metadata/_custom_type_script = "uid://b3rti6i7jefbk"
 
 [node name="NameChart" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=2028638336]
 unique_name_in_owner = true

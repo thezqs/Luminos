@@ -21,6 +21,10 @@ func _notification(what: int) -> void:
 		print("chart eliminado. Contador de charts: ", charts)
 
 static func from_raw(raw_chart: Chart) -> ProcessedChart:
+	var lane_props: PackedStringArray = []
+	var final_lane_props: PackedStringArray = []
+
+
 	var processed_chart := ProcessedChart.new()
 
 	for data_layer: Layer in raw_chart.layers:
@@ -62,8 +66,6 @@ static func from_raw(raw_chart: Chart) -> ProcessedChart:
 
 					final_lane.start_step = init_step
 					final_lane.end_step   = init_step + pattern_length
-
-					final_lane.color = lane.color
 
 					# Para evitar que se haga una referencia fuerte que hace que
 					# el carril nunca se elimine de la memoria,
@@ -128,7 +130,7 @@ static func _parse_notes(notes: Array[NoteData], init_step: float, lane: Process
 			)
 	return final_track
 
-static func _parse_track(track: Array, init_step: float) -> Array[Keyframe]:
+static func _parse_track(track: Array[Keyframe], init_step: float) -> Array[Keyframe]:
 	var final_track: Array[Keyframe] = []
 
 	for time_item: Keyframe in track:

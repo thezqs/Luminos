@@ -11,7 +11,7 @@ func update(delta: float) -> void:
 	position += direction * (VELOCITY * delta)
 
 func draw(canvas: CanvasItem, modulate: Color) -> void:
-	GameplayDraw.draw_sub_particle(canvas, position, modulate)
+	pass # GameplayDraw.draw_sub_particle(canvas, position, modulate)
 
 func reset() -> void:
 	direction = Vector2.from_angle(randf() * TAU)

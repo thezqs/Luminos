@@ -35,4 +35,3 @@ func _ready() -> void:
 	await get_tree().create_timer(1).timeout
 
 	var change_scene := LuminosCore.change_scene.bind(LuminosCore.game)
-	await Effects.load_effect(true, change_scene)

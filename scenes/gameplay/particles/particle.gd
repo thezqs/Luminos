@@ -39,7 +39,7 @@ func draw(canvas: CanvasItem) -> void:
 	canvas.draw_set_transform(position, 45, scale)
 
 	color.a = alpha
-	GameplayDraw.draw_particle(canvas, color)
+	#GameplayDraw.draw_particle(canvas, color)
 
 	for sub_particle: SubParticle in sub_particles:
 		sub_particle.draw(canvas, color)

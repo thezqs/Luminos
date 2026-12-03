@@ -11,7 +11,7 @@ static var last_song: ChartMetadata
 @onready var camera_map: CameraMap = %CameraMap
 @onready var song_selector: SongSelector = $CanvasLayer/UI/SongSelector
 @onready var color_rect: ColorRect = $CanvasLayer/ColorRect
-@onready var main_panel: PanelContaineprint(1)r = $CanvasLayer/UI/MainPanel
+@onready var main_panel: PanelContainer = $CanvasLayer/UI/MainPanel
 @onready var audio_stream_background: SmoothAudioStreamPlayer = $AudioStreamBackground
 @onready var audio_stream_background_2: SmoothAudioStreamPlayer = $AudioStreamBackground2
 @onready var preview_audio_player: PreviewAudioPlayer = $PreviewAudioPlayer
@@ -41,13 +41,10 @@ func _ready() -> void:
 func _on_poweroff_pressed() -> void:
 	color_rect.show()
 
-	var final_color := Color.WHITE.lerp(ThemeManager.principal_color, 0.2)
-
 	var tween := create_tween().set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_CUBIC)
-	tween.tween_property(color_rect, ^"color", final_color, 1)
+	tween.tween_property(color_rect, ^"modulate", Color.WHITE, 1)
 
 	await tween.finished
-	color_rect.color = Color.BLACK
 
 	if last_pack:
 		SaveManager.progress.last_pack = last_pack.resource_path
@@ -79,8 +76,6 @@ func _on_settings_toggled(toggled_on: bool) -> void:
 ## Funcion para reaundar el paquete anterior y seleccionar la ultima cancion seleccionada.
 ## Tambien coloca la camara en la ultima posicion.
 func resume() -> void:
-	ThemeManager.principal_color = last_pack.color
-
 	if last_pack.ambient_music:
 		audio_stream_background.stream = last_pack.ambient_music
 
@@ -112,30 +107,6 @@ func change_package_to(pack: Pack) -> void:
 
 	if song_selector.visible:
 		song_selector._on_exit_pressed()
-
-	Effects.load_effect(false,
-		func() -> void:
-			clear()
-			append_songs(pack.songs)
-
-			if pack.ambient_music:
-				var transition: Callable
-
-				match pack.ambient_transition_mode:
-					Pack.TransitionMode.CUT:
-						transition = Pack.transition_cut
-					Pack.TransitionMode.CROSSFADE:
-						transition = Pack.transition_crossfade
-					_:
-						breakpoint
-
-				if not transition.is_null() and transition.is_valid():
-					transition.call(audio_stream_background, audio_stream_background_2, pack)
-
-			ThemeManager.principal_color = pack.color
-			last_pack = pack
-	)
-
 
 ## Funcion para limpiar todas las canciones.
 func clear() -> void:

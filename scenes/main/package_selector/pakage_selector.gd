@@ -7,16 +7,8 @@ const EXTRA_PACKAGES_DIR = "res://assets/packages/extras/"
 
 const PACK_BUTTON = preload("uid://bxem5uo3wcd42")
 
-@onready var main: HFlowContainer = %Main
-@onready var extra: HFlowContainer = %Extra
-
-
 func _ready() -> void:
-	var main_packages_path: Array[String] = find_packages(MAIN_PACKAGES_DIR)
-	var extra_packages_path: Array[String] = find_packages(EXTRA_PACKAGES_DIR)
-
-	load_packs(main_packages_path, main)
-	load_packs(extra_packages_path, extra)
+	return
 
 
 func load_packs(packages_paths: Array[String], to: Control) -> void:
